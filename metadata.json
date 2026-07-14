@@ -1,0 +1,6 @@
+{
+  "name": "Gym Management Portal",
+  "description": "A responsive frontend web application for a fitness club to manage members, trainers, memberships, and workout schedules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

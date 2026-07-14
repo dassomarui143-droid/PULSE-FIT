@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net: default deny for anything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Members collection
+    match /members/{memberId} {
+      allow read: if true;
+      allow create: if isValidMember(incoming());
+      allow update: if isValidMember(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasAny([
+          'status', 'plan', 'attendanceStreak', 'progressPercentage', 
+          'workoutFocus', 'assignedTrainer', 'nextSession', 'active status'
+        ])
+      );
+      allow delete: if false; // Deny deletions to preserve history
+    }
+  }
+}
+
+// Global helper functions
+function incoming() {
+  return request.resource.data;
+}
+
+function existing() {
+  return resource.data;
+}
+
+function isValidMember(data) {
+  return data.name is string 
+      && data.name.size() > 0 
+      && data.name.size() <= 100
+      && (data.email == null || (data.email is string && data.email.size() <= 100))
+      && (data.phone == null || (data.phone is string && data.phone.size() <= 30))
+      && (data['phone number'] == null || (data['phone number'] is string && data['phone number'].size() <= 30))
+      && (data.plan == null || (data.plan in ['Basic', 'Standard', 'Premium']))
+      && (data.status == null || (data.status in ['Active', 'Pending', 'Expired']))
+      && (data.age == null || (data.age is int || data.age is float))
+      && (data.attendanceStreak == null || (data.attendanceStreak is int || data.attendanceStreak is float))
+      && (data.progressPercentage == null || (data.progressPercentage is int || data.progressPercentage is float));
+}

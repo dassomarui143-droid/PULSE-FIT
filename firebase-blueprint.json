@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "A fitness club athlete member profile",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the member"
+        },
+        "phone number": {
+          "type": "string",
+          "description": "Contact phone number (space in key for backward compatibility)"
+        },
+        "membership plan": {
+          "type": "string",
+          "description": "Selected membership plan (space in key)"
+        },
+        "join date": {
+          "type": "string",
+          "description": "Enrollment date (space in key)"
+        },
+        "active status": {
+          "type": "string",
+          "description": "Current status (space in key)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the member"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["Basic", "Standard", "Premium"],
+          "description": "Cleaned plan value"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Pending", "Expired"],
+          "description": "Cleaned status value"
+        },
+        "joinDate": {
+          "type": "string",
+          "description": "Standard camelCase join date"
+        },
+        "age": {
+          "type": "integer",
+          "description": "Age of the member"
+        },
+        "gender": {
+          "type": "string",
+          "description": "Gender of the member"
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "Preferred workout slot"
+        },
+        "fitnessGoal": {
+          "type": "string",
+          "description": "Primary fitness objective"
+        },
+        "attendanceStreak": {
+          "type": "integer",
+          "description": "Consecutive days attended"
+        },
+        "progressPercentage": {
+          "type": "integer",
+          "description": "Workout target progress"
+        },
+        "workoutFocus": {
+          "type": "string",
+          "description": "Active training track"
+        },
+        "assignedTrainer": {
+          "type": "string",
+          "description": "Assigned trainer name"
+        },
+        "nextSession": {
+          "type": "string",
+          "description": "Next scheduled class slot"
+        }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "members/{memberId}": {
+      "schema": "Member",
+      "description": "Collection of fitness club members"
+    }
+  }
+}
